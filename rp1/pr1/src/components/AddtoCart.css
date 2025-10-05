@@ -1,0 +1,151 @@
+/* AddtoCart.css */
+
+/* Root container */
+.my-cart {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 16px;
+  background: linear-gradient(180deg, #fff, #fffaf3);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
+}
+
+/* Heading */
+.my-cart > h1 {
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Empty cart message */
+.my-cart p.empty {
+  text-align: center;
+  color: #6b7280;
+  margin: 18px 0;
+}
+
+/* Each item wrapper */
+.my-cart > div[item] {
+  /* not used, fallback in case of attribute usage */
+}
+
+/* Items list: use a simple vertical list; cards for each item */
+.my-cart .cart-item {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+/* Image */
+.my-cart .cart-item img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(2,6,23,0.04);
+}
+
+/* Content block to the right of image */
+.my-cart .cart-item .info {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-cart .cart-item .info h2 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.my-cart .cart-item .info .meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Price highlight */
+.my-cart .cart-item .info .price {
+  font-weight: 600;
+  color: #0f172a;
+  margin-left: auto;
+}
+
+/* Right-side controls */
+.my-cart .cart-item .actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* Buttons */
+.my-cart button {
+  cursor: pointer;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  transition: transform .06s ease, box-shadow .06s ease;
+}
+
+/* Remove button (primary action for cart page) */
+.my-cart .remove-btn {
+  background: #fff;
+  color: #ef4444;
+  border: 1px solid rgba(239,68,68,0.12);
+  min-width: 80px;
+}
+
+.my-cart .remove-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(239,68,68,0.06);
+}
+
+/* Buy button (not primary here) */
+.my-cart .buy-btn {
+  background: #111827;
+  color: #fff;
+  min-width: 80px;
+}
+
+/* Responsive: on small screens stack info and actions */
+@media (max-width: 560px) {
+  .my-cart .cart-item {
+    flex-direction: row;
+    gap: 12px;
+  }
+
+  .my-cart .cart-item .actions {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .my-cart .cart-item .info h2 {
+    font-size: .98rem;
+  }
+
+  .my-cart .cart-item img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Optional subtle separators */
+.my-cart .cart-item + .cart-item {
+  margin-top: 8px;
+}
